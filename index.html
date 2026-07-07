@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办事项应用</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding-top: 60px;
+    }
+    .container {
+      background: #fff;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 480px;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 24px;
+      font-size: 28px;
+    }
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    #todoInput {
+      flex: 1;
+      padding: 12px 16px;
+      border: 2px solid #e0e6ed;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    #todoInput:focus {
+      border-color: #3498db;
+    }
+    #addBtn {
+      padding: 12px 20px;
+      background-color: #3498db;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    #addBtn:hover {
+      background-color: #2980b9;
+    }
+    #addBtn:active {
+      transform: scale(0.98);
+    }
+    .todo-list {
+      list-style: none;
+    }
+    .todo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .todo-item:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .todo-text {
+      color: #34495e;
+      font-size: 16px;
+      word-break: break-all;
+    }
+    .delete-btn {
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      flex-shrink: 0;
+      margin-left: 12px;
+    }
+    .delete-btn:hover {
+      background: #c0392b;
+    }
+    .empty-state {
+      text-align: center;
+      color: #95a5a6;
+      padding: 40px 0;
+      font-size: 15px;
+    }
+    .count {
+      text-align: center;
+      color: #7f8c8d;
+      font-size: 14px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>待办事项</h1>
+    <div class="input-area">
+      <input type="text" id="todoInput" placeholder="输入新事项..." autocomplete="off">
+      <button id="addBtn">添加</button>
+    </div>
+    <ul id="todoList" class="todo-list"></ul>
+    <div id="emptyState" class="empty-state" style="display: none;">
+      暂无事项，添加一个吧！
+    </div>
+    <div id="count" class="count"></div>
+  </div>
+
+  <script>
+    // 获取DOM元素
+    const todoInput = document.getElementById('todoInput');
+    const addBtn = document.getElementById('addBtn');
+    const todoList = document.getElementById('todoList');
+    const emptyState = document.getElementById('emptyState');
+    const countDiv = document.getElementById('count');
+
+    // 从 localStorage 读取数据
+    let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+    // 保存到 localStorage
+    function saveTodos() {
+      localStorage.setItem('todos', JSON.stringify(todos));
+    }
+
+    // 渲染列表
+    function render() {
+      todoList.innerHTML = '';
+
+      if (todos.length === 0) {
+        emptyState.style.display = 'block';
+        countDiv.textContent = '';
+      } else {
+        emptyState.style.display = 'none';
+        countDiv.textContent = `共 ${todos.length} 项`;
+
+        todos.forEach((todo, index) => {
+          const li = document.createElement('li');
+          li.className = 'todo-item';
+
+          const span = document.createElement('span');
+          span.className = 'todo-text';
+          span.textContent = todo;
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'delete-btn';
+          delBtn.textContent = '删除';
+          delBtn.addEventListener('click', () => deleteTodo(index));
+
+          li.appendChild(span);
+          li.appendChild(delBtn);
+          todoList.appendChild(li);
+        });
+      }
+    }
+
+    // 添加事项
+    function addTodo() {
+      const text = todoInput.value.trim();
+      if (text === '') {
+        alert('请输入事项内容');
+        return;
+      }
+      todos.push(text);
+      saveTodos();
+      todoInput.value = '';
+      render();
+    }
+
+    // 删除事项
+    function deleteTodo(index) {
+      todos.splice(index, 1);
+      saveTodos();
+      render();
+    }
+
+    // 绑定事件
+    addBtn.addEventListener('click', addTodo);
+    todoInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        addTodo();
+      }
+    });
+
+    // 初始渲染
+    render();
+  </script>
+</body>
+</html>

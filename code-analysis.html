@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>index.html 逐行解析</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 24px 32px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 { font-size: 22px; font-weight: 600; }
+    header p { font-size: 14px; opacity: 0.8; margin-top: 4px; }
+    main { max-width: 1400px; margin: 0 auto; padding: 24px 32px 48px; }
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #2c3e50;
+      margin: 32px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #3498db;
+    }
+    .code-row {
+      display: flex;
+      align-items: flex-start;
+      font-size: 14px;
+      border-bottom: 1px solid #eee;
+      transition: background 0.15s;
+    }
+    .code-row:hover { background: #f0f7ff; }
+    .line-num {
+      width: 48px;
+      min-width: 48px;
+      text-align: right;
+      padding: 6px 10px;
+      color: #999;
+      font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+      font-size: 12px;
+      user-select: none;
+      border-right: 1px solid #e0e0e0;
+      background: #fafafa;
+    }
+    .code-cell {
+      padding: 6px 16px;
+      font-family: 'SFMono-Regular', Consolas, Monaco, monospace;
+      white-space: pre;
+      overflow-x: auto;
+      color: #2c3e50;
+      min-width: 380px;
+      max-width: 520px;
+    }
+    .comment-cell {
+      padding: 6px 16px;
+      color: #555;
+      font-size: 13px;
+      border-left: 3px solid #e0e0e0;
+      flex: 1;
+    }
+    .comment-cell strong {
+      color: #3498db;
+      font-weight: 600;
+    }
+    .tag { color: #e74c3c; }
+    .attr { color: #e67e22; }
+    .string { color: #27ae60; }
+    .selector { color: #2980b9; }
+    .property { color: #8e44ad; }
+    .value { color: #d35400; }
+    .keyword { color: #c0392b; }
+    .function { color: #2980b9; }
+    .comment-inline { color: #95a5a6; font-style: italic; }
+    @media (max-width: 900px) {
+      .code-row { flex-direction: column; }
+      .code-cell { max-width: 100%; white-space: pre-wrap; word-break: break-all; }
+      .comment-cell { border-left: none; border-top: 2px solid #e0e0e0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>index.html 逐行解析</h1>
+    <p>待办事项应用 — 每一行代码的含义与作用</p>
+  </header>
+  <main>
+
+    <div class="section-title">HTML 文档声明与头部</div>
+    <div class="code-row"><div class="line-num">1</div><div class="code-cell"><span class="tag">&lt;!DOCTYPE html&gt;</span></div><div class="comment-cell">声明文档类型为 HTML5，浏览器以此进入标准渲染模式（非兼容模式）</div></div>
+    <div class="code-row"><div class="line-num">2</div><div class="code-cell"><span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="string">"zh-CN"</span><span class="tag">&gt;</span></div><div class="comment-cell">HTML 根标签；<strong>lang="zh-CN"</strong> 声明页面语言为简体中文，利于搜索引擎索引和屏幕阅读器正确朗读</div></div>
+    <div class="code-row"><div class="line-num">3</div><div class="code-cell"><span class="tag">&lt;head&gt;</span></div><div class="comment-cell">头部区域开始，里面放元数据、标题、样式等不会在页面上直接显示的内容</div></div>
+    <div class="code-row"><div class="line-num">4</div><div class="code-cell">  <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="string">"UTF-8"</span><span class="tag">&gt;</span></div><div class="comment-cell">设置字符编码为 UTF-8，确保中文、特殊符号等能正确显示而不出现乱码</div></div>
+    <div class="code-row"><div class="line-num">5</div><div class="code-cell">  <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="string">"viewport"</span> <span class="attr">content</span>=<span class="string">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span></div><div class="comment-cell">视口元标签：<strong>width=device-width</strong> 让页面宽度等于设备屏幕宽度；<strong>initial-scale=1.0</strong> 初始缩放比例为1，实现移动端自适应</div></div>
+    <div class="code-row"><div class="line-num">6</div><div class="code-cell">  <span class="tag">&lt;title&gt;</span>待办事项应用<span class="tag">&lt;/title&gt;</span></div><div class="comment-cell">页面标题，显示在浏览器标签页和收藏夹中</div></div>
+
+    <div class="section-title">CSS 样式部分</div>
+    <div class="code-row"><div class="line-num">7</div><div class="code-cell">  <span class="tag">&lt;style&gt;</span></div><div class="comment-cell">内嵌样式块开始，所有 CSS 规则直接写在 HTML 文件里，不依赖外部 .css 文件（降低复杂度）</div></div>
+    <div class="code-row"><div class="line-num">8</div><div class="code-cell">    <span class="selector">*</span> {</div><div class="comment-cell">通用选择器 <strong>*</strong>，匹配页面上所有元素</div></div>
+    <div class="code-row"><div class="line-num">9</div><div class="code-cell">      <span class="property">margin</span>: <span class="value">0</span>;</div><div class="comment-cell">清除所有元素的默认外边距（如 body、h1、p 自带的 margin）</div></div>
+    <div class="code-row"><div class="line-num">10</div><div class="code-cell">      <span class="property">padding</span>: <span class="value">0</span>;</div><div class="comment-cell">清除所有元素的默认内边距（如 ul 的左 padding）</div></div>
+    <div class="code-row"><div class="line-num">11</div><div class="code-cell">      <span class="property">box-sizing</span>: <span class="value">border-box</span>;</div><div class="comment-cell">盒模型设为 border-box：元素的 width/height 包含 padding 和 border，尺寸计算更直观</div></div>
+    <div class="code-row"><div class="line-num">12</div><div class="code-cell">    }</div><div class="comment-cell">通用选择器规则结束</div></div>
+    <div class="code-row"><div class="line-num">13</div><div class="code-cell">    <span class="selector">body</span> {</div><div class="comment-cell">选择页面主体 body 标签</div></div>
+    <div class="code-row"><div class="line-num">14</div><div class="code-cell">      <span class="property">font-family</span>: <span class="value">-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif</span>;</div><div class="comment-cell">字体栈：优先使用系统默认无衬线字体，按顺序回退，保证各平台显示一致</div></div>
+    <div class="code-row"><div class="line-num">15</div><div class="code-cell">      <span class="property">background-color</span>: <span class="value">#f5f7fa</span>;</div><div class="comment-cell">页面背景色：浅灰蓝色，衬托白色内容卡片</div></div>
+    <div class="code-row"><div class="line-num">16</div><div class="code-cell">      <span class="property">display</span>: <span class="value">flex</span>;</div><div class="comment-cell">开启 Flexbox 布局</div></div>
+    <div class="code-row"><div class="line-num">17</div><div class="code-cell">      <span class="property">justify-content</span>: <span class="value">center</span>;</div><div class="comment-cell">主轴（水平方向）居中对齐，让内容卡片在屏幕中间</div></div>
+    <div class="code-row"><div class="line-num">18</div><div class="code-cell">      <span class="property">align-items</span>: <span class="value">flex-start</span>;</div><div class="comment-cell">交叉轴（垂直方向）顶部对齐，内容从上方开始排列</div></div>
+    <div class="code-row"><div class="line-num">19</div><div class="code-cell">      <span class="property">min-height</span>: <span class="value">100vh</span>;</div><div class="comment-cell">最小高度为视口高度的100%，确保背景色覆盖整个屏幕</div></div>
+    <div class="code-row"><div class="line-num">20</div><div class="code-cell">      <span class="property">padding-top</span>: <span class="value">60px</span>;</div><div class="comment-cell">顶部内边距 60px，让卡片距离屏幕顶部有一定留白</div></div>
+    <div class="code-row"><div class="line-num">21</div><div class="code-cell">    }</div><div class="comment-cell">body 样式结束</div></div>
+    <div class="code-row"><div class="line-num">22</div><div class="code-cell">    <span class="selector">.container</span> {</div><div class="comment-cell">选择 class 为 container 的元素（内容卡片容器）</div></div>
+    <div class="code-row"><div class="line-num">23</div><div class="code-cell">      <span class="property">background</span>: <span class="value">#fff</span>;</div><div class="comment-cell">白色背景，与页面浅灰背景形成对比</div></div>
+    <div class="code-row"><div class="line-num">24</div><div class="code-cell">      <span class="property">padding</span>: <span class="value">32px</span>;</div><div class="comment-cell">四边内边距 32px，内容不贴边</div></div>
+    <div class="code-row"><div class="line-num">25</div><div class="code-cell">      <span class="property">border-radius</span>: <span class="value">16px</span>;</div><div class="comment-cell">圆角 16px，让卡片边缘更柔和、现代</div></div>
+    <div class="code-row"><div class="line-num">26</div><div class="code-cell">      <span class="property">box-shadow</span>: <span class="value">0 4px 20px rgba(0,0,0,0.08)</span>;</div><div class="comment-cell">阴影：向下偏移 4px、模糊 20px、黑色透明度 8%，营造卡片浮起感</div></div>
+    <div class="code-row"><div class="line-num">27</div><div class="code-cell">      <span class="property">width</span>: <span class="value">100%</span>;</div><div class="comment-cell">宽度占满父容器（手机端撑满屏幕）</div></div>
+    <div class="code-row"><div class="line-num">28</div><div class="code-cell">      <span class="property">max-width</span>: <span class="value">480px</span>;</div><div class="comment-cell">最大宽度限制 480px，大屏上不会过宽，保持紧凑</div></div>
+    <div class="code-row"><div class="line-num">29</div><div class="code-cell">    }</div><div class="comment-cell">container 样式结束</div></div>
+    <div class="code-row"><div class="line-num">30</div><div class="code-cell">    <span class="selector">h1</span> {</div><div class="comment-cell">选择页面一级标题</div></div>
+    <div class="code-row"><div class="line-num">31</div><div class="code-cell">      <span class="property">text-align</span>: <span class="value">center</span>;</div><div class="comment-cell">文字水平居中</div></div>
+    <div class="code-row"><div class="line-num">32</div><div class="code-cell">      <span class="property">color</span>: <span class="value">#2c3e50</span>;</div><div class="comment-cell">深蓝灰色，比纯黑更柔和</div></div>
+    <div class="code-row"><div class="line-num">33</div><div class="code-cell">      <span class="property">margin-bottom</span>: <span class="value">24px</span>;</div><div class="comment-cell">底部外边距 24px，与下方输入区分隔</div></div>
+    <div class="code-row"><div class="line-num">34</div><div class="code-cell">      <span class="property">font-size</span>: <span class="value">28px</span>;</div><div class="comment-cell">字号 28px，标题醒目</div></div>
+    <div class="code-row"><div class="line-num">35</div><div class="code-cell">    }</div><div class="comment-cell">h1 样式结束</div></div>
+    <div class="code-row"><div class="line-num">36</div><div class="code-cell">    <span class="selector">.input-area</span> {</div><div class="comment-cell">输入区域容器（输入框 + 按钮）</div></div>
+    <div class="code-row"><div class="line-num">37</div><div class="code-cell">      <span class="property">display</span>: <span class="value">flex</span>;</div><div class="comment-cell">Flexbox 横向排列子元素</div></div>
+    <div class="code-row"><div class="line-num">38</div><div class="code-cell">      <span class="property">gap</span>: <span class="value">10px</span>;</div><div class="comment-cell">子元素之间间距 10px</div></div>
+    <div class="code-row"><div class="line-num">39</div><div class="code-cell">      <span class="property">margin-bottom</span>: <span class="value">24px</span>;</div><div class="comment-cell">底部外边距 24px，与下方列表分隔</div></div>
+    <div class="code-row"><div class="line-num">40</div><div class="code-cell">    }</div><div class="comment-cell">input-area 样式结束</div></div>
+    <div class="code-row"><div class="line-num">41</div><div class="code-cell">    <span class="selector">#todoInput</span> {</div><div class="comment-cell">ID 选择器，选中 id="todoInput" 的输入框</div></div>
+    <div class="code-row"><div class="line-num">42</div><div class="code-cell">      <span class="property">flex</span>: <span class="value">1</span>;</div><div class="comment-cell">在 flex 容器中占据剩余全部宽度</div></div>
+    <div class="code-row"><div class="line-num">43</div><div class="code-cell">      <span class="property">padding</span>: <span class="value">12px 16px</span>;</div><div class="comment-cell">上下 12px、左右 16px 内边距，让文字不贴边</div></div>
+    <div class="code-row"><div class="line-num">44</div><div class="code-cell">      <span class="property">border</span>: <span class="value">2px solid #e0e6ed</span>;</div><div class="comment-cell">2px 实线浅灰边框</div></div>
+    <div class="code-row"><div class="line-num">45</div><div class="code-cell">      <span class="property">border-radius</span>: <span class="value">10px</span>;</div><div class="comment-cell">圆角 10px</div></div>
+    <div class="code-row"><div class="line-num">46</div><div class="code-cell">      <span class="property">font-size</span>: <span class="value">16px</span>;</div><div class="comment-cell">16px 字号，移动端不会触发自动缩放</div></div>
+    <div class="code-row"><div class="line-num">47</div><div class="code-cell">      <span class="property">outline</span>: <span class="value">none</span>;</div><div class="comment-cell">去掉浏览器默认的焦点轮廓线（后续用 border-color 自定义焦点样式）</div></div>
+    <div class="code-row"><div class="line-num">48</div><div class="code-cell">      <span class="property">transition</span>: <span class="value">border-color 0.2s</span>;</div><div class="comment-cell">边框颜色变化时有过渡动画，时长 0.2 秒</div></div>
+    <div class="code-row"><div class="line-num">49</div><div class="code-cell">    }</div><div class="comment-cell">todoInput 样式结束</div></div>
+    <div class="code-row"><div class="line-num">50</div><div class="code-cell">    <span class="selector">#todoInput:focus</span> {</div><div class="comment-cell">输入框获得焦点（用户点击或 tab 进入）时的伪类样式</div></div>
+    <div class="code-row"><div class="line-num">51</div><div class="code-cell">      <span class="property">border-color</span>: <span class="value">#3498db</span>;</div><div class="comment-cell">边框变为蓝色，给用户明确的焦点反馈</div></div>
+    <div class="code-row"><div class="line-num">52</div><div class="code-cell">    }</div><div class="comment-cell">focus 伪类结束</div></div>
+    <div class="code-row"><div class="line-num">53</div><div class="code-cell">    <span class="selector">#addBtn</span> {</div><div class="comment-cell">ID 选择器，选中"添加"按钮</div></div>
+    <div class="code-row"><div class="line-num">54</div><div class="code-cell">      <span class="property">padding</span>: <span class="value">12px 20px</span>;</div><div class="comment-cell">上下 12px、左右 20px 内边距</div></div>
+    <div class="code-row"><div class="line-num">55</div><div class="code-cell">      <span class="property">background-color</span>: <span class="value">#3498db</span>;</div><div class="comment-cell">蓝色背景</div></div>
+    <div class="code-row"><div class="line-num">56</div><div class="code-cell">      <span class="property">color</span>: <span class="value">#fff</span>;</div><div class="comment-cell">白色文字</div></div>
+    <div class="code-row"><div class="line-num">57</div><div class="code-cell">      <span class="property">border</span>: <span class="value">none</span>;</div><div class="comment-cell">去掉默认边框</div></div>
+    <div class="code-row"><div class="line-num">58</div><div class="code-cell">      <span class="property">border-radius</span>: <span class="value">10px</span>;</div><div class="comment-cell">圆角 10px，与输入框保持一致</div></div>
+    <div class="code-row"><div class="line-num">59</div><div class="code-cell">      <span class="property">font-size</span>: <span class="value">16px</span>;</div><div class="comment-cell">16px 字号</div></div>
+    <div class="code-row"><div class="line-num">60</div><div class="code-cell">      <span class="property">cursor</span>: <span class="value">pointer</span>;</div><div class="comment-cell">鼠标悬停时显示手型光标，提示可点击</div></div>
+    <div class="code-row"><div class="line-num">61</div><div class="code-cell">      <span class="property">transition</span>: <span class="value">background-color 0.2s</span>;</div><div class="comment-cell">背景色变化有过渡动画</div></div>
+    <div class="code-row"><div class="line-num">62</div><div class="code-cell">    }</div><div class="comment-cell">addBtn 样式结束</div></div>
+    <div class="code-row"><div class="line-num">63</div><div class="code-cell">    <span class="selector">#addBtn:hover</span> {</div><div class="comment-cell">鼠标悬停在按钮上时的伪类样式</div></div>
+    <div class="code-row"><div class="line-num">64</div><div class="code-cell">      <span class="property">background-color</span>: <span class="value">#2980b9</span>;</div><div class="comment-cell">背景色加深，提供悬停反馈</div></div>
+    <div class="code-row"><div class="line-num">65</div><div class="code-cell">    }</div><div class="comment-cell">hover 伪类结束</div></div>
+    <div class="code-row"><div class="line-num">66</div><div class="code-cell">    <span class="selector">#addBtn:active</span> {</div><div class="comment-cell">鼠标按下按钮瞬间的伪类样式</div></div>
+    <div class="code-row"><div class="line-num">67</div><div class="code-cell">      <span class="property">transform</span>: <span class="value">scale(0.98)</span>;</div><div class="comment-cell">整体缩放到 98%，产生按下去的视觉反馈</div></div>
+    <div class="code-row"><div class="line-num">68</div><div class="code-cell">    }</div><div class="comment-cell">active 伪类结束</div></div>
+    <div class="code-row"><div class="line-num">69</div><div class="code-cell">    <span class="selector">.todo-list</span> {</div><div class="comment-cell">待办事项列表 ul 的样式</div></div>
+    <div class="code-row"><div class="line-num">70</div><div class="code-cell">      <span class="property">list-style</span>: <span class="value">none</span>;</div><div class="comment-cell">去掉默认的列表圆点/序号</div></div>
+    <div class="code-row"><div class="line-num">71</div><div class="code-cell">    }</div><div class="comment-cell">todo-list 样式结束</div></div>
+    <div class="code-row"><div class="line-num">72</div><div class="code-cell">    <span class="selector">.todo-item</span> {</div><div class="comment-cell">每个待办事项 li 的样式</div></div>
+    <div class="code-row"><div class="line-num">73</div><div class="code-cell">      <span class="property">display</span>: <span class="value">flex</span>;</div><div class="comment-cell">Flexbox 布局</div></div>
+    <div class="code-row"><div class="line-num">74</div><div class="code-cell">      <span class="property">justify-content</span>: <span class="value">space-between</span>;</div><div class="comment-cell">两端对齐：文字在左，删除按钮在右</div></div>
+    <div class="code-row"><div class="line-num">75</div><div class="code-cell">      <span class="property">align-items</span>: <span class="value">center</span>;</div><div class="comment-cell">垂直居中对齐</div></div>
+    <div class="code-row"><div class="line-num">76</div><div class="code-cell">      <span class="property">padding</span>: <span class="value">14px 16px</span>;</div><div class="comment-cell">上下 14px、左右 16px 内边距</div></div>
+    <div class="code-row"><div class="line-num">77</div><div class="code-cell">      <span class="property">background</span>: <span class="value">#f8fafc</span>;</div><div class="comment-cell">极浅灰蓝色背景，与白色卡片区分层次</div></div>
+    <div class="code-row"><div class="line-num">78</div><div class="code-cell">      <span class="property">border-radius</span>: <span class="value">10px</span>;</div><div class="comment-cell">圆角 10px</div></div>
+    <div class="code-row"><div class="line-num">79</div><div class="code-cell">      <span class="property">margin-bottom</span>: <span class="value">10px</span>;</div><div class="comment-cell">每个事项之间底部间距 10px</div></div>
+    <div class="code-row"><div class="line-num">80</div><div class="code-cell">      <span class="property">transition</span>: <span class="value">transform 0.2s, box-shadow 0.2s</span>;</div><div class="comment-cell">位移和阴影的变化都有 0.2 秒过渡</div></div>
+    <div class="code-row"><div class="line-num">81</div><div class="code-cell">    }</div><div class="comment-cell">todo-item 样式结束</div></div>
+    <div class="code-row"><div class="line-num">82</div><div class="code-cell">    <span class="selector">.todo-item:hover</span> {</div><div class="comment-cell">鼠标悬停在事项上时的效果</div></div>
+    <div class="code-row"><div class="line-num">83</div><div class="code-cell">      <span class="property">transform</span>: <span class="value">translateY(-1px)</span>;</div><div class="comment-cell">向上微移 1px</div></div>
+    <div class="code-row"><div class="line-num">84</div><div class="code-cell">      <span class="property">box-shadow</span>: <span class="value">0 2px 8px rgba(0,0,0,0.06)</span>;</div><div class="comment-cell">添加轻微阴影，配合上移产生"浮起"的层次感</div></div>
+    <div class="code-row"><div class="line-num">85</div><div class="code-cell">    }</div><div class="comment-cell">hover 伪类结束</div></div>
+    <div class="code-row"><div class="line-num">86</div><div class="code-cell">    <span class="selector">.todo-text</span> {</div><div class="comment-cell">事项文字 span 的样式</div></div>
+    <div class="code-row"><div class="line-num">87</div><div class="code-cell">      <span class="property">color</span>: <span class="value">#34495e</span>;</div><div class="comment-cell">深灰蓝色文字</div></div>
+    <div class="code-row"><div class="line-num">88</div><div class="code-cell">      <span class="property">font-size</span>: <span class="value">16px</span>;</div><div class="comment-cell">16px 字号</div></div>
+    <div class="code-row"><div class="line-num">89</div><div class="code-cell">      <span class="property">word-break</span>: <span class="value">break-all</span>;</div><div class="comment-cell">超长无空格文本（如英文 URL）会在任意字符处换行，防止撑破布局</div></div>
+    <div class="code-row"><div class="line-num">90</div><div class="code-cell">    }</div><div class="comment-cell">todo-text 样式结束</div></div>
+    <div class="code-row"><div class="line-num">91</div><div class="code-cell">    <span class="selector">.delete-btn</span> {</div><div class="comment-cell">删除按钮的样式</div></div>
+    <div class="code-row"><div class="line-num">92</div><div class="code-cell">      <span class="property">background</span>: <span class="value">#e74c3c</span>;</div><div class="comment-cell">红色背景，警示色</div></div>
+    <div class="code-row"><div class="line-num">93</div><div class="code-cell">      <span class="property">color</span>: <span class="value">#fff</span>;</div><div class="comment-cell">白色文字</div></div>
+    <div class="code-row"><div class="line-num">94</div><div class="code-cell">      <span class="property">border</span>: <span class="value">none</span>;</div><div class="comment-cell">去掉默认边框</div></div>
+    <div class="code-row"><div class="line-num">95</div><div class="code-cell">      <span class="property">padding</span>: <span class="value">6px 14px</span>;</div><div class="comment-cell">上下 6px、左右 14px，比添加按钮小一圈</div></div>
+    <div class="code-row"><div class="line-num">96</div><div class="code-cell">      <span class="property">border-radius</span>: <span class="value">6px</span>;</div><div class="comment-cell">圆角 6px</div></div>
+    <div class="code-row"><div class="line-num">97</div><div class="code-cell">      <span class="property">font-size</span>: <span class="value">14px</span>;</div><div class="comment-cell">14px 字号，比添加按钮略小</div></div>
+    <div class="code-row"><div class="line-num">98</div><div class="code-cell">      <span class="property">cursor</span>: <span class="value">pointer</span>;</div><div class="comment-cell">手型光标</div></div>
+    <div class="code-row"><div class="line-num">99</div><div class="code-cell">      <span class="property">transition</span>: <span class="value">background-color 0.2s</span>;</div><div class="comment-cell">背景色过渡动画</div></div>
+    <div class="code-row"><div class="line-num">100</div><div class="code-cell">      <span class="property">flex-shrink</span>: <span class="value">0</span>;</div><div class="comment-cell">禁止按钮在空间不足时被压缩，始终保持原尺寸</div></div>
+    <div class="code-row"><div class="line-num">101</div><div class="code-cell">      <span class="property">margin-left</span>: <span class="value">12px</span>;</div><div class="comment-cell">与左侧文字保持 12px 间距</div></div>
+    <div class="code-row"><div class="line-num">102</div><div class="code-cell">    }</div><div class="comment-cell">delete-btn 样式结束</div></div>
+    <div class="code-row"><div class="line-num">103</div><div class="code-cell">    <span class="selector">.delete-btn:hover</span> {</div><div class="comment-cell">删除按钮悬停效果</div></div>
+    <div class="code-row"><div class="line-num">104</div><div class="code-cell">      <span class="property">background</span>: <span class="value">#c0392b</span>;</div><div class="comment-cell">红色加深，提示这是一个危险操作</div></div>
+    <div class="code-row"><div class="line-num">105</div><div class="code-cell">    }</div><div class="comment-cell">hover 伪类结束</div></div>
+    <div class="code-row"><div class="line-num">106</div><div class="code-cell">    <span class="selector">.empty-state</span> {</div><div class="comment-cell">空状态提示文字的样式</div></div>
+    <div class="code-row"><div class="line-num">107</div><div class="code-cell">      <span class="property">text-align</span>: <span class="value">center</span>;</div><div class="comment-cell">居中</div></div>
+    <div class="code-row"><div class="line-num">108</div><div class="code-cell">      <span class="property">color</span>: <span class="value">#95a5a6</span>;</div><div class="comment-cell">浅灰色，弱化显示</div></div>
+    <div class="code-row"><div class="line-num">109</div><div class="code-cell">      <span class="property">padding</span>: <span class="value">40px 0</span>;</div><div class="comment-cell">上下 40px 留白，让提示更醒目</div></div>
+    <div class="code-row"><div class="line-num">110</div><div class="code-cell">      <span class="property">font-size</span>: <span class="value">15px</span>;</div><div class="comment-cell">15px 字号</div></div>
+    <div class="code-row"><div class="line-num">111</div><div class="code-cell">    }</div><div class="comment-cell">empty-state 样式结束</div></div>
+    <div class="code-row"><div class="line-num">112</div><div class="code-cell">    <span class="selector">.count</span> {</div><div class="comment-cell">底部计数文字的样式</div></div>
+    <div class="code-row"><div class="line-num">113</div><div class="code-cell">      <span class="property">text-align</span>: <span class="value">center</span>;</div><div class="comment-cell">居中</div></div>
+    <div class="code-row"><div class="line-num">114</div><div class="code-cell">      <span class="property">color</span>: <span class="value">#7f8c8d</span>;</div><div class="comment-cell">中灰色</div></div>
+    <div class="code-row"><div class="line-num">115</div><div class="code-cell">      <span class="property">font-size</span>: <span class="value">14px</span>;</div><div class="comment-cell">14px 字号</div></div>
+    <div class="code-row"><div class="line-num">116</div><div class="code-cell">      <span class="property">margin-top</span>: <span class="value">16px</span>;</div><div class="comment-cell">顶部外边距 16px，与列表分隔</div></div>
+    <div class="code-row"><div class="line-num">117</div><div class="code-cell">    }</div><div class="comment-cell">count 样式结束</div></div>
+    <div class="code-row"><div class="line-num">118</div><div class="code-cell">  <span class="tag">&lt;/style&gt;</span></div><div class="comment-cell">内嵌样式块结束</div></div>
+    <div class="code-row"><div class="line-num">119</div><div class="code-cell"><span class="tag">&lt;/head&gt;</span></div><div class="comment-cell">head 头部区域结束</div></div>
+
+    <div class="section-title">HTML 页面结构</div>
+    <div class="code-row"><div class="line-num">120</div><div class="code-cell"><span class="tag">&lt;body&gt;</span></div><div class="comment-cell">页面可见内容开始</div></div>
+    <div class="code-row"><div class="line-num">121</div><div class="code-cell">  <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"container"</span><span class="tag">&gt;</span></div><div class="comment-cell">内容容器 div，应用所有 .container 的 CSS 样式（白底、圆角、阴影）</div></div>
+    <div class="code-row"><div class="line-num">122</div><div class="code-cell">    <span class="tag">&lt;h1&gt;</span>待办事项<span class="tag">&lt;/h1&gt;</span></div><div class="comment-cell">页面主标题，h1 是最高级别标题标签</div></div>
+    <div class="code-row"><div class="line-num">123</div><div class="code-cell">    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"input-area"</span><span class="tag">&gt;</span></div><div class="comment-cell">输入区域 div，包裹输入框和添加按钮</div></div>
+    <div class="code-row"><div class="line-num">124</div><div class="code-cell">      <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"text"</span> <span class="attr">id</span>=<span class="string">"todoInput"</span> <span class="attr">placeholder</span>=<span class="string">"输入新事项..."</span> <span class="attr">autocomplete</span>=<span class="string">"off"</span><span class="tag">&gt;</span></div><div class="comment-cell">文本输入框；<strong>id="todoInput"</strong> 供 JS 获取；<strong>placeholder</strong> 是未输入时的提示文字；<strong>autocomplete="off"</strong> 关闭浏览器自动填充历史记录</div></div>
+    <div class="code-row"><div class="line-num">125</div><div class="code-cell">      <span class="tag">&lt;button</span> <span class="attr">id</span>=<span class="string">"addBtn"</span><span class="tag">&gt;</span>添加<span class="tag">&lt;/button&gt;</span></div><div class="comment-cell">添加按钮；<strong>id="addBtn"</strong> 供 JS 绑定点击事件</div></div>
+    <div class="code-row"><div class="line-num">126</div><div class="code-cell">    <span class="tag">&lt;/div&gt;</span></div><div class="comment-cell">输入区域结束</div></div>
+    <div class="code-row"><div class="line-num">127</div><div class="code-cell">    <span class="tag">&lt;ul</span> <span class="attr">id</span>=<span class="string">"todoList"</span> <span class="attr">class</span>=<span class="string">"todo-list"</span><span class="tag">&gt;&lt;/ul&gt;</span></div><div class="comment-cell">无序列表，id 和 class 供 JS 和 CSS 操作；初始为空，JS 会动态往里插入 li 元素</div></div>
+    <div class="code-row"><div class="line-num">128</div><div class="code-cell">    <span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="string">"emptyState"</span> <span class="attr">class</span>=<span class="string">"empty-state"</span> <span class="attr">style</span>=<span class="string">"display: none;"</span><span class="tag">&gt;</span></div><div class="comment-cell">空状态提示 div；默认 <strong>display: none</strong>（隐藏），JS 在列表为空时显示它</div></div>
+    <div class="code-row"><div class="line-num">129</div><div class="code-cell">      暂无事项，添加一个吧！</div><div class="comment-cell">空状态提示文字内容</div></div>
+    <div class="code-row"><div class="line-num">130</div><div class="code-cell">    <span class="tag">&lt;/div&gt;</span></div><div class="comment-cell">空状态 div 结束</div></div>
+    <div class="code-row"><div class="line-num">131</div><div class="code-cell">    <span class="tag">&lt;div</span> <span class="attr">id</span>=<span class="string">"count"</span> <span class="attr">class</span>=<span class="string">"count"</span><span class="tag">&gt;&lt;/div&gt;</span></div><div class="comment-cell">计数容器，JS 动态填入"共 X 项"；初始为空</div></div>
+    <div class="code-row"><div class="line-num">132</div><div class="code-cell">  <span class="tag">&lt;/div&gt;</span></div><div class="comment-cell">容器 div 结束</div></div>
+    <div class="code-row"><div class="line-num">133</div><div class="code-cell"></div><div class="comment-cell">空行，增加代码可读性</div></div>
+
+    <div class="section-title">JavaScript 逻辑部分</div>
+    <div class="code-row"><div class="line-num">134</div><div class="code-cell">  <span class="tag">&lt;script&gt;</span></div><div class="comment-cell">内嵌 JavaScript 脚本块开始</div></div>
+    <div class="code-row"><div class="line-num">135</div><div class="code-cell">    <span class="comment-inline">// 获取DOM元素</span></div><div class="comment-cell">注释：说明下方代码的作用</div></div>
+    <div class="code-row"><div class="line-num">136</div><div class="code-cell">    <span class="keyword">const</span> todoInput = <span class="function">document.getElementById</span>(<span class="string">'todoInput'</span>);</div><div class="comment-cell">通过 id 获取输入框 DOM 元素，存入常量 <strong>todoInput</strong></div></div>
+    <div class="code-row"><div class="line-num">137</div><div class="code-cell">    <span class="keyword">const</span> addBtn = <span class="function">document.getElementById</span>(<span class="string">'addBtn'</span>);</div><div class="comment-cell">获取"添加"按钮 DOM 元素</div></div>
+    <div class="code-row"><div class="line-num">138</div><div class="code-cell">    <span class="keyword">const</span> todoList = <span class="function">document.getElementById</span>(<span class="string">'todoList'</span>);</div><div class="comment-cell">获取列表 ul DOM 元素</div></div>
+    <div class="code-row"><div class="line-num">139</div><div class="code-cell">    <span class="keyword">const</span> emptyState = <span class="function">document.getElementById</span>(<span class="string">'emptyState'</span>);</div><div class="comment-cell">获取空状态提示 div</div></div>
+    <div class="code-row"><div class="line-num">140</div><div class="code-cell">    <span class="keyword">const</span> countDiv = <span class="function">document.getElementById</span>(<span class="string">'count'</span>);</div><div class="comment-cell">获取计数容器 div</div></div>
+    <div class="code-row"><div class="line-num">141</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">142</div><div class="code-cell">    <span class="comment-inline">// 从 localStorage 读取数据</span></div><div class="comment-cell">注释：说明数据来源</div></div>
+    <div class="code-row"><div class="line-num">143</div><div class="code-cell">    <span class="keyword">let</span> todos = <span class="function">JSON.parse</span>(localStorage.<span class="function">getItem</span>(<span class="string">'todos'</span>)) || [];</div><div class="comment-cell">从 localStorage 读取 key 为 <strong>todos</strong> 的值；<strong>JSON.parse</strong> 把 JSON 字符串还原为数组；<strong>\|\| []</strong> 表示若首次访问无数据，则初始化为空数组</div></div>
+    <div class="code-row"><div class="line-num">144</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">145</div><div class="code-cell">    <span class="comment-inline">// 保存到 localStorage</span></div><div class="comment-cell">注释：说明下方函数的作用</div></div>
+    <div class="code-row"><div class="line-num">146</div><div class="code-cell">    <span class="keyword">function</span> <span class="function">saveTodos</span>() {</div><div class="comment-cell">定义保存函数 <strong>saveTodos</strong></div></div>
+    <div class="code-row"><div class="line-num">147</div><div class="code-cell">      localStorage.<span class="function">setItem</span>(<span class="string">'todos'</span>, <span class="function">JSON.stringify</span>(todos));</div><div class="comment-cell">把 <strong>todos</strong> 数组用 <strong>JSON.stringify</strong> 转成字符串，存入 localStorage 的 <strong>todos</strong> 键；这样刷新页面后数据不会丢失</div></div>
+    <div class="code-row"><div class="line-num">148</div><div class="code-cell">    }</div><div class="comment-cell">saveTodos 函数结束</div></div>
+    <div class="code-row"><div class="line-num">149</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">150</div><div class="code-cell">    <span class="comment-inline">// 渲染列表</span></div><div class="comment-cell">注释：核心渲染函数</div></div>
+    <div class="code-row"><div class="line-num">151</div><div class="code-cell">    <span class="keyword">function</span> <span class="function">render</span>() {</div><div class="comment-cell">定义渲染函数 <strong>render</strong>，负责把数据数组变成页面可见的 DOM 元素</div></div>
+    <div class="code-row"><div class="line-num">152</div><div class="code-cell">      todoList.innerHTML = <span class="string">''</span>;</div><div class="comment-cell">先清空列表容器的全部内容，避免重复渲染叠加旧内容</div></div>
+    <div class="code-row"><div class="line-num">153</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">154</div><div class="code-cell">      <span class="keyword">if</span> (todos.length === <span class="value">0</span>) {</div><div class="comment-cell">判断数组是否为空（length 为 0）</div></div>
+    <div class="code-row"><div class="line-num">155</div><div class="code-cell">        emptyState.style.display = <span class="string">'block'</span>;</div><div class="comment-cell">显示空状态提示（之前是 display: none）</div></div>
+    <div class="code-row"><div class="line-num">156</div><div class="code-cell">        countDiv.textContent = <span class="string">''</span>;</div><div class="comment-cell">计数文字设为空，不显示"共 0 项"</div></div>
+    <div class="code-row"><div class="line-num">157</div><div class="code-cell">      } <span class="keyword">else</span> {</div><div class="comment-cell">数组非空时走 else 分支</div></div>
+    <div class="code-row"><div class="line-num">158</div><div class="code-cell">        emptyState.style.display = <span class="string">'none'</span>;</div><div class="comment-cell">隐藏空状态提示</div></div>
+    <div class="code-row"><div class="line-num">159</div><div class="code-cell">        countDiv.textContent = <span class="string">`共 ${todos.length} 项`</span>;</div><div class="comment-cell">使用模板字符串显示当前事项总数</div></div>
+    <div class="code-row"><div class="line-num">160</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">161</div><div class="code-cell">        todos.<span class="function">forEach</span>((todo, index) => {</div><div class="comment-cell">遍历数组，<strong>todo</strong> 是当前事项文字，<strong>index</strong> 是当前索引（从 0 开始）</div></div>
+    <div class="code-row"><div class="line-num">162</div><div class="code-cell">          <span class="keyword">const</span> li = document.<span class="function">createElement</span>(<span class="string">'li'</span>);</div><div class="comment-cell">创建 li 列表项元素</div></div>
+    <div class="code-row"><div class="line-num">163</div><div class="code-cell">          li.className = <span class="string">'todo-item'</span>;</div><div class="comment-cell">设置 class，应用 .todo-item 的 CSS 样式</div></div>
+    <div class="code-row"><div class="line-num">164</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">165</div><div class="code-cell">          <span class="keyword">const</span> span = document.<span class="function">createElement</span>(<span class="string">'span'</span>);</div><div class="comment-cell">创建 span 元素，用于显示事项文字</div></div>
+    <div class="code-row"><div class="line-num">166</div><div class="code-cell">          span.className = <span class="string">'todo-text'</span>;</div><div class="comment-cell">设置 class，应用 .todo-text 样式</div></div>
+    <div class="code-row"><div class="line-num">167</div><div class="code-cell">          span.textContent = todo;</div><div class="comment-cell">把当前事项文字放入 span；用 <strong>textContent</strong> 而非 <strong>innerHTML</strong>，防止 XSS 注入</div></div>
+    <div class="code-row"><div class="line-num">168</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">169</div><div class="code-cell">          <span class="keyword">const</span> delBtn = document.<span class="function">createElement</span>(<span class="string">'button'</span>);</div><div class="comment-cell">创建 button 元素作为删除按钮</div></div>
+    <div class="code-row"><div class="line-num">170</div><div class="code-cell">          delBtn.className = <span class="string">'delete-btn'</span>;</div><div class="comment-cell">设置 class，应用 .delete-btn 样式</div></div>
+    <div class="code-row"><div class="line-num">171</div><div class="code-cell">          delBtn.textContent = <span class="string">'删除'</span>;</div><div class="comment-cell">按钮文字设为"删除"</div></div>
+    <div class="code-row"><div class="line-num">172</div><div class="code-cell">          delBtn.<span class="function">addEventListener</span>(<span class="string">'click'</span>, () => <span class="function">deleteTodo</span>(index));</div><div class="comment-cell">绑定点击事件：点击时调用 <strong>deleteTodo(index)</strong>，传入当前索引，实现精准删除</div></div>
+    <div class="code-row"><div class="line-num">173</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">174</div><div class="code-cell">          li.<span class="function">appendChild</span>(span);</div><div class="comment-cell">把文字 span 放入 li</div></div>
+    <div class="code-row"><div class="line-num">175</div><div class="code-cell">          li.<span class="function">appendChild</span>(delBtn);</div><div class="comment-cell">把删除按钮放入 li</div></div>
+    <div class="code-row"><div class="line-num">176</div><div class="code-cell">          todoList.<span class="function">appendChild</span>(li);</div><div class="comment-cell">把组装好的 li 放入 ul 列表容器</div></div>
+    <div class="code-row"><div class="line-num">177</div><div class="code-cell">        });</div><div class="comment-cell">forEach 遍历结束</div></div>
+    <div class="code-row"><div class="line-num">178</div><div class="code-cell">      }</div><div class="comment-cell">if-else 结束</div></div>
+    <div class="code-row"><div class="line-num">179</div><div class="code-cell">    }</div><div class="comment-cell">render 函数结束</div></div>
+    <div class="code-row"><div class="line-num">180</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">181</div><div class="code-cell">    <span class="comment-inline">// 添加事项</span></div><div class="comment-cell">注释：添加功能函数</div></div>
+    <div class="code-row"><div class="line-num">182</div><div class="code-cell">    <span class="keyword">function</span> <span class="function">addTodo</span>() {</div><div class="comment-cell">定义添加函数 <strong>addTodo</strong></div></div>
+    <div class="code-row"><div class="line-num">183</div><div class="code-cell">      <span class="keyword">const</span> text = todoInput.value.<span class="function">trim</span>();</div><div class="comment-cell">获取输入框的值，并用 <strong>trim()</strong> 去掉首尾空格</div></div>
+    <div class="code-row"><div class="line-num">184</div><div class="code-cell">      <span class="keyword">if</span> (text === <span class="string">''</span>) {</div><div class="comment-cell">如果去掉空格后为空字符串</div></div>
+    <div class="code-row"><div class="line-num">185</div><div class="code-cell">        <span class="function">alert</span>(<span class="string">'请输入事项内容'</span>);</div><div class="comment-cell">弹窗提示用户输入内容</div></div>
+    <div class="code-row"><div class="line-num">186</div><div class="code-cell">        <span class="keyword">return</span>;</div><div class="comment-cell">结束函数，不再继续执行后面的代码</div></div>
+    <div class="code-row"><div class="line-num">187</div><div class="code-cell">      }</div><div class="comment-cell">if 结束</div></div>
+    <div class="code-row"><div class="line-num">188</div><div class="code-cell">      todos.<span class="function">push</span>(text);</div><div class="comment-cell">把新事项文字 push（追加）到数组末尾</div></div>
+    <div class="code-row"><div class="line-num">189</div><div class="code-cell">      <span class="function">saveTodos</span>();</div><div class="comment-cell">调用保存函数，把更新后的数组写入 localStorage</div></div>
+    <div class="code-row"><div class="line-num">190</div><div class="code-cell">      todoInput.value = <span class="string">''</span>;</div><div class="comment-cell">清空输入框，方便用户继续输入下一条</div></div>
+    <div class="code-row"><div class="line-num">191</div><div class="code-cell">      <span class="function">render</span>();</div><div class="comment-cell">调用渲染函数，更新页面显示</div></div>
+    <div class="code-row"><div class="line-num">192</div><div class="code-cell">    }</div><div class="comment-cell">addTodo 函数结束</div></div>
+    <div class="code-row"><div class="line-num">193</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">194</div><div class="code-cell">    <span class="comment-inline">// 删除事项</span></div><div class="comment-cell">注释：删除功能函数</div></div>
+    <div class="code-row"><div class="line-num">195</div><div class="code-cell">    <span class="keyword">function</span> <span class="function">deleteTodo</span>(index) {</div><div class="comment-cell">定义删除函数 <strong>deleteTodo</strong>，接收一个 <strong>index</strong> 参数（要删除的数组索引）</div></div>
+    <div class="code-row"><div class="line-num">196</div><div class="code-cell">      todos.<span class="function">splice</span>(index, <span class="value">1</span>);</div><div class="comment-cell"><strong>splice(index, 1)</strong> 从数组的 index 位置删除 1 个元素；这是原地修改数组的方法</div></div>
+    <div class="code-row"><div class="line-num">197</div><div class="code-cell">      <span class="function">saveTodos</span>();</div><div class="comment-cell">保存更新后的数组到 localStorage</div></div>
+    <div class="code-row"><div class="line-num">198</div><div class="code-cell">      <span class="function">render</span>();</div><div class="comment-cell">重新渲染页面，反映删除后的状态</div></div>
+    <div class="code-row"><div class="line-num">199</div><div class="code-cell">    }</div><div class="comment-cell">deleteTodo 函数结束</div></div>
+    <div class="code-row"><div class="line-num">200</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">201</div><div class="code-cell">    <span class="comment-inline">// 绑定事件</span></div><div class="comment-cell">注释：事件监听绑定</div></div>
+    <div class="code-row"><div class="line-num">202</div><div class="code-cell">    addBtn.<span class="function">addEventListener</span>(<span class="string">'click'</span>, addTodo);</div><div class="comment-cell">给"添加"按钮绑定点击事件：点击时执行 <strong>addTodo</strong> 函数</div></div>
+    <div class="code-row"><div class="line-num">203</div><div class="code-cell">    todoInput.<span class="function">addEventListener</span>(<span class="string">'keydown'</span>, (e) => {</div><div class="comment-cell">给输入框绑定键盘按下事件；<strong>e</strong> 是事件对象，包含按键信息</div></div>
+    <div class="code-row"><div class="line-num">204</div><div class="code-cell">      <span class="keyword">if</span> (e.key === <span class="string">'Enter'</span>) {</div><div class="comment-cell">判断按下的键是否是回车键（Enter）</div></div>
+    <div class="code-row"><div class="line-num">205</div><div class="code-cell">        <span class="function">addTodo</span>();</div><div class="comment-cell">如果是回车，也执行添加操作（与点击按钮效果一致）</div></div>
+    <div class="code-row"><div class="line-num">206</div><div class="code-cell">      }</div><div class="comment-cell">if 结束</div></div>
+    <div class="code-row"><div class="line-num">207</div><div class="code-cell">    });</div><div class="comment-cell">键盘事件监听结束</div></div>
+    <div class="code-row"><div class="line-num">208</div><div class="code-cell"></div><div class="comment-cell">空行分隔</div></div>
+    <div class="code-row"><div class="line-num">209</div><div class="code-cell">    <span class="comment-inline">// 初始渲染</span></div><div class="comment-cell">注释：页面加载时执行的初始化</div></div>
+    <div class="code-row"><div class="line-num">210</div><div class="code-cell">    <span class="function">render</span>();</div><div class="comment-cell">页面加载完成后立即调用一次 render，显示 localStorage 中的已有数据，或显示空状态</div></div>
+    <div class="code-row"><div class="line-num">211</div><div class="code-cell">  <span class="tag">&lt;/script&gt;</span></div><div class="comment-cell">JavaScript 脚本块结束</div></div>
+    <div class="code-row"><div class="line-num">212</div><div class="code-cell"><span class="tag">&lt;/body&gt;</span></div><div class="comment-cell">body 可见内容结束</div></div>
+    <div class="code-row"><div class="line-num">213</div><div class="code-cell"><span class="tag">&lt;/html&gt;</span></div><div class="comment-cell">HTML 文档结束</div></div>
+
+  </main>
+</body>
+</html>
